@@ -1,0 +1,27 @@
+{
+  "profile_name": "Standard Orbital Launch Run",
+  "simulation_version": "2.4.1-rc3",
+  "time_settings": {
+    "time_step_s": 0.005,
+    "max_duration_s": 420.0,
+    "solver_mode": "RK4_ADAPTIVE"
+  },
+  "tolerances": {
+    "solver_drift_limit": 1e-6,
+    "position_tolerance_m": 0.1,
+    "velocity_tolerance_m_s": 0.01
+  },
+  "atmospheric_model": {
+    "enabled": true,
+    "model_type": "US_STANDARD_ATMOSPHERE_1976",
+    "drag_estimation_active": true,
+    "wind_shear_enabled": false
+  },
+  "output_settings": {
+    "verbosity_level": "DEBUG",
+    "telemetry_interval_steps": 10,
+    "log_to_console": true,
+    "save_telemetry_csv": true,
+    "telemetry_output_path": "data/telemetry_sample.csv"
+  }
+}

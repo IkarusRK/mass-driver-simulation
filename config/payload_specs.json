@@ -1,0 +1,29 @@
+{
+  "payload_id": "MDS-CUBE-800X",
+  "class": "Medium Cargo Pod",
+  "mass_specs": {
+    "dry_mass_kg": 750.0,
+    "cargo_mass_kg": 150.0,
+    "total_mass_kg": 900.0
+  },
+  "geometry": {
+    "frontal_area_m2": 0.785,
+    "drag_coefficient": 0.18,
+    "spin_stabilization_rpm": 120.0
+  },
+  "thermal_envelope": {
+    "max_skin_temperature_k": 2100.0,
+    "ablation_threshold_k": 1800.0,
+    "coolant_heat_capacity_j_kg_k": 4184.0,
+    "coolant_mass_kg": 45.0
+  },
+  "guidance": {
+    "imu_drift_rate_rad_s": 1e-8,
+    "guidance_correction_gain": 0.85
+  },
+  "target_orbit": {
+    "apogee_alt_km": 400.0,
+    "perigee_alt_km": 380.0,
+    "inclination_deg": 51.64
+  }
+}
