@@ -1,4 +1,4 @@
-#ifndef MDS_RAIL_ACCELERATION_MODEL_HPP
+ #ifndef MDS_RAIL_ACCELERATION_MODEL_HPP
 #define MDS_RAIL_ACCELERATION_MODEL_HPP
 
 #include "magnetic_field_grid.hpp"
