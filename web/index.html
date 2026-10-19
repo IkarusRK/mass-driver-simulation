@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#030712">
+  <meta name="color-scheme" content="dark">
+  <title>Conjunção Orbital — A Quebra do Silêncio</title>
+  <meta name="description" content="Uma experiência cinematográfica imersiva de scrollytelling sobre a aceleração eletromagnética e inserção orbital em Alcântara.">
+
+  <!-- Google Fonts: Cinzel & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Space+Grotesk:wght@300;400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-void text-bone antialiased select-none">
+
+  <!-- PORTAL INICIAL / GATE DE ÁUDIO -->
+  <div id="experience-portal" class="fixed-portal" aria-modal="true" role="dialog">
+    <div class="portal-backdrop"></div>
+    <div class="portal-stars"></div>
+    
+    <div class="portal-content">
+      <div class="portal-badge">
+        <span class="pulsing-dot"></span>
+        <span class="badge-text">BASE ESPACIAL DE ALCÂNTARA · AEMDA</span>
+      </div>
+
+      <h1 class="portal-title">
+        <span class="portal-title-sub">PROJETO MASS DRIVER</span>
+        CONJUNÇÃO ORBITAL
+      </h1>
+
+      <p class="portal-quote">
+        "O planeta não nos prendeu pelo solo. Prendeu-nos pela hesitação."
+      </p>
+
+      <button id="btn-enter" class="btn-portal" type="button" autofocus>
+        <span class="portal-motes-wrap">
+          <span class="mote mote-left"></span>
+          <span class="mote mote-center"></span>
+          <span class="mote mote-right"></span>
+        </span>
+        <span class="btn-text">CLIQUE PARA VIVER A EXPERIÊNCIA</span>
+      </button>
+
+      <div class="portal-audio-notice">
+        <svg class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
+        <span>Trilha Sonora Espacial Sintetizada Dinamicamente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRAS DE CINEMA ANAMÓRFICO (LETTERBOX) -->
+  <div class="cinema-bar cinema-bar-top" id="cinema-top"></div>
+  <div class="cinema-bar cinema-bar-bottom" id="cinema-bottom"></div>
+
+  <!-- HUD MINIMALISTA FIXO -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="brand-monogram">Ω</span>
+      <div class="brand-info">
+        <span class="brand-title">CONJUNÇÃO ORBITAL</span>
+        <span class="brand-sub">MASS DRIVER ACCELERATOR // 8.5 KM</span>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <div class="telemetry-pill">
+        <span class="pill-dot"></span>
+        <span id="hud-vel">VEL: 0.0 KM/S</span>
+        <span class="pill-sep">·</span>
+        <span id="hud-alt">ALT: 35 M</span>
+      </div>
+
+      <button id="btn-audio-toggle" class="btn-icon" aria-label="Alternar Áudio" title="Ligar/Desligar Áudio">
+        <svg id="icon-sound-on" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="icon-sound-off" class="h-4 w-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVEGADOR DE ATOS LATERAL -->
+  <nav class="hud-acts">
+    <div class="act-item active" data-act="0">
+      <span class="act-num">I</span>
+      <span class="act-name">O Silêncio</span>
+    </div>
+    <div class="act-item" data-act="1">
+      <span class="act-num">II</span>
+      <span class="act-name">O Disparo</span>
+    </div>
+    <div class="act-item" data-act="2">
+      <span class="act-num">III</span>
+      <span class="act-name">A Quebra</span>
+    </div>
+    <div class="act-item" data-act="3">
+      <span class="act-num">IV</span>
+      <span class="act-name">O Santuário</span>
+    </div>
+    <div class="act-line">
+      <div id="act-progress" class="act-line-fill"></div>
+    </div>
+  </nav>
+
+  <!-- CANVAS DE EFEITOS (PARTÍCULAS, GOD RAYS, SHOCKWAVE, RELÂMPAGO) -->
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+  <!-- CONTAINER DE CENAS FIXADAS (VIEWPORT FIXO) -->
+  <main class="viewport-stage" id="viewport-stage">
+
+    <!-- CENA 1: A MEGAESTRUTURA DE ALCÂNTARA -->
+    <section class="scene-layer" id="scene-1">
+      <div class="scene-image-wrap">
+        <img class="scene-img" src="assets/scene1.jpg" alt="Megacidade e rampa magnética em Alcântara ao entardecer">
+        <div class="scene-gradient-overlay"></div>
+      </div>
+
+      <div class="scene-narrative" id="narrative-1">
+        <span class="act-eyebrow">ATO I · ALCÂNTARA EQUATORIAL ARRAY</span>
+        <h2 class="scene-title">O mundo não começou no céu.</h2>
+        <p class="scene-quote">"8.500 metros de aço, hélio líquido e supercondutores adormecidos à beira do Atlântico."</p>
+        <div class="scroll-cue">
+          <span class="cue-pill">ROLE PARA AVANÇAR</span>
+          <div class="cue-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 2: O RUGIDO MAGNÉTICO (DENTRO DO BARRIL) -->
+    <section class="scene-layer" id="scene-2">
+      <div class="scene-image-wrap">
+        <img class="scene-img" src="assets/scene2.jpg" alt="Interior do canhão com anéis de plasma azuis">
+        <div class="scene-gradient-overlay"></div>
+      </div>
+
+      <div class="scene-narrative" id="narrative-2">
+        <span class="act-eyebrow">ATO II · SINCRONIZAÇÃO DE FASE</span>
+        <h2 class="scene-title">150 Gigajoules em cascata.</h2>
+        <p class="scene-quote">"As bobinas acordam em microssegundos. O sabot é suspenso no vácuo antes que a inércia possa reagir."</p>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-val">12.5 → 24.0 T</span>
+            <span class="stat-lbl">CAMPO MAGNÉTICO</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">4.2 K</span>
+            <span class="stat-lbl">CRIOGENIA (LHe)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">4.150 G</span>
+            <span class="stat-lbl">FORÇA DE PICO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 3: A QUEBRA DA ATMOSFERA (HIPERSÔNICO) -->
+    <section class="scene-layer" id="scene-3">
+      <div class="scene-image-wrap">
+        <img class="scene-img" src="assets/scene3.jpg" alt="Projétil hipersônico rompendo a atmosfera envolto em plasma">
+        <div class="scene-gradient-overlay"></div>
+      </div>
+
+      <div class="scene-narrative" id="narrative-3">
+        <span class="act-eyebrow">ATO III · TRANSPOSIÇÃO HIPERSÔNICA</span>
+        <h2 class="scene-title">A atmosfera não cede. Ela queima.</h2>
+        <p class="scene-quote">"A 8.450 m/s — Mach 24.8 —, o ar à frente do cone vira plasma incandescente. O escudo ablativo sangra luz contra a escuridão."</p>
+      </div>
+    </section>
+
+    <!-- CENA 4: O SANTUÁRIO ORBITAL -->
+    <section class="scene-layer" id="scene-4">
+      <div class="scene-image-wrap">
+        <img class="scene-img" src="assets/scene4.jpg" alt="Estação espacial e horizonte azul da Terra no silêncio do espaço">
+        <div class="scene-gradient-overlay"></div>
+      </div>
+
+      <div class="scene-narrative" id="narrative-4">
+        <span class="act-eyebrow">ATO IV · O SILÊNCIO ORBITAL</span>
+        <h2 class="scene-title">A gravidade virou horizonte.</h2>
+        <p class="scene-quote">"400 km de altitude. O trovão do canhão é agora apenas uma lembrança gravada nos dados da telemetria."</p>
+        
+        <div class="orbit-summary">
+          <div class="orbit-card">
+            <div class="orbit-card-header">VETOR CONFIRMADO</div>
+            <div class="orbit-data">Órbita Circular LEO · 401.2 km × 383.8 km</div>
+            <div class="orbit-sub">Período: 92.4 min · Excentricidade: 0.0013 · Velocidade: 7.672 m/s</div>
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button id="btn-replay" class="btn-replay" type="button">
+            <span>REINICIAR TRAJETÓRIA</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PISTA DE ROLAGEM VIRTUAL (SCROLL TRACK) -->
+  <div class="scroll-track" id="scroll-track"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

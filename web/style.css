@@ -1,0 +1,731 @@
+/* ==========================================================================
+   CONJUNÇÃO ORBITAL — SCROLLYTELLING EXPERIENCE
+   Aesthetic: Ultra-Cinematic 2.5D Parallax, Deep Space Void, Anamorphic Film
+   ========================================================================== */
+
+:root {
+  --bg-void: #030712;
+  --bg-deep: #050b18;
+  --color-bone: #f8fafc;
+  --color-parchment: #cbd5e1;
+  --color-dust: #94a3b8;
+  --color-cyan: #38bdf8;
+  --color-plasma: #00f2fe;
+  --color-gold: #e2b96f;
+  --color-gold-glow: rgba(226, 185, 111, 0.4);
+  --color-flame: #f97316;
+  --color-crimson: #ef4444;
+
+  --font-display: 'Cinzel', serif;
+  --font-title: 'Cinzel Decorative', serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-quote: 'Newsreader', serif;
+
+  --cinema-bar-height: 5.5vh;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-void);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.04) 0%, transparent 70%);
+}
+
+/* Scroll track virtual que dá a altura de rolagem para o scrollytelling */
+.scroll-track {
+  width: 100%;
+  height: 1600vh; /* 4 atos com 400vh cada */
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   PORTAL DE ENTRADA / GATE DE ÁUDIO (IDÊNTICO AO CONJUNÇÃO)
+   ========================================================================== */
+.fixed-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-void);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s;
+}
+
+.fixed-portal.hidden-portal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.08), transparent 60%),
+              radial-gradient(ellipse at 50% 60%, rgba(226, 185, 111, 0.04), transparent 45%);
+}
+
+.portal-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+                    radial-gradient(1.5px 1.5px at 140px 180px, rgba(255, 255, 255, 0.7), transparent),
+                    radial-gradient(1px 1px at 280px 90px, rgba(56, 189, 248, 0.6), transparent),
+                    radial-gradient(2px 2px at 420px 340px, rgba(255, 255, 255, 0.8), transparent);
+  background-size: 500px 500px;
+  opacity: 0.4;
+}
+
+.portal-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  max-width: 680px;
+}
+
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2rem;
+  letter-spacing: 0.25em;
+  font-size: 0.7rem;
+  color: var(--color-dust);
+  text-transform: uppercase;
+}
+
+.pulsing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+}
+
+.portal-title-sub {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.5em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.portal-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-bone);
+  text-shadow: 0 0 35px rgba(56, 189, 248, 0.35);
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.portal-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: var(--color-parchment);
+  max-width: 480px;
+  margin-bottom: 3rem;
+  line-height: 1.5;
+}
+
+/* Botão com as partículas orbitais de luz (motes) */
+.btn-portal {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  outline: none;
+  transition: transform 0.3s ease;
+}
+
+.btn-portal:hover {
+  transform: translateY(-2px);
+}
+
+.portal-motes-wrap {
+  position: relative;
+  width: 140px;
+  height: 24px;
+}
+
+.mote {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.mote-left {
+  width: 4px;
+  height: 4px;
+  background: var(--color-plasma);
+  box-shadow: 0 0 10px 2px rgba(0, 242, 254, 0.8);
+  animation: mote-left 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.mote-right {
+  width: 4px;
+  height: 4px;
+  background: var(--color-gold);
+  box-shadow: 0 0 10px 2px var(--color-gold-glow);
+  animation: mote-right 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.mote-center {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(56, 189, 248, 0.4) 50%, transparent 80%);
+  animation: mote-flash 3.2s ease-out infinite;
+}
+
+@keyframes mote-left {
+  0%, 100% { transform: translate(-45px, -50%); }
+  50% { transform: translate(45px, -50%); }
+}
+
+@keyframes mote-right {
+  0%, 100% { transform: translate(45px, -50%); }
+  50% { transform: translate(-45px, -50%); }
+}
+
+@keyframes mote-flash {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.6); opacity: 1; }
+}
+
+.btn-text {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.4em;
+  color: var(--color-parchment);
+  text-transform: uppercase;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.btn-portal:hover .btn-text {
+  color: var(--color-plasma);
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.portal-audio-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--color-dust);
+  text-transform: uppercase;
+}
+
+.audio-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--color-gold);
+}
+
+/* ==========================================================================
+   BARRAS ANAMÓRFICAS DE CINEMA (LETTERBOX)
+   ========================================================================== */
+.cinema-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: var(--cinema-bar-height);
+  background: #000000;
+  z-index: 200;
+  pointer-events: none;
+  transform: scaleY(1);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinema-bar-top {
+  top: 0;
+  transform-origin: top;
+}
+
+.cinema-bar-bottom {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+/* ==========================================================================
+   HUD E CONTROLES DE TELEMETRIA
+   ========================================================================== */
+.hud-top {
+  position: fixed;
+  top: calc(var(--cinema-bar-height) + 1.2rem);
+  left: 2rem;
+  right: 2rem;
+  z-index: 300;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-monogram {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: var(--color-gold);
+  line-height: 1;
+  text-shadow: 0 0 15px var(--color-gold-glow);
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--color-bone);
+}
+
+.brand-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  color: var(--color-dust);
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.telemetry-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--color-parchment);
+}
+
+.pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+.pill-sep {
+  opacity: 0.4;
+}
+
+.btn-icon {
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: var(--color-bone);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   NAVEGADOR DE ATOS LATERAL (TIMELINE INDICATOR)
+   ========================================================================== */
+.hud-acts {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  pointer-events: auto;
+}
+
+.act-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.act-item:hover, .act-item.active {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.act-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--color-gold);
+  width: 14px;
+}
+
+.act-name {
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+  transition: color 0.3s ease;
+}
+
+.act-item.active .act-name {
+  color: var(--color-plasma);
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+.act-line {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: -1;
+}
+
+.act-line-fill {
+  width: 100%;
+  height: 0%;
+  background: var(--color-gold);
+  box-shadow: 0 0 8px var(--color-gold);
+  transition: height 0.1s linear;
+}
+
+/* ==========================================================================
+   VIEWPORT PRINCIPAL (CENAS FIXAS + PARALLAX 2.5D)
+   ========================================================================== */
+.viewport-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+  will-change: transform, opacity;
+}
+
+.scene-layer.scene-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scene-image-wrap {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  filter: brightness(0.85) contrast(1.08);
+  transition: filter 0.6s ease;
+}
+
+.scene-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, rgba(3, 7, 18, 0.7) 85%, #030712 100%),
+              linear-gradient(to top, rgba(3, 7, 18, 0.85) 0%, transparent 40%),
+              linear-gradient(to bottom, rgba(3, 7, 18, 0.75) 0%, transparent 30%);
+}
+
+/* Narrativa e Textos Centrais */
+.scene-narrative {
+  position: relative;
+  z-index: 20;
+  max-width: 900px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+}
+
+.scene-layer.scene-active .scene-narrative {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.act-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.45em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 0 12px var(--color-gold-glow);
+}
+
+.scene-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  color: var(--color-bone);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 25px rgba(0, 0, 0, 0.9), 0 0 35px rgba(56, 189, 248, 0.25);
+}
+
+.scene-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  line-height: 1.45;
+  color: var(--color-parchment);
+  max-width: 680px;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Indicador de rolagem */
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 3.5rem;
+  opacity: 0.7;
+}
+
+.cue-pill {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--color-dust);
+  text-transform: uppercase;
+}
+
+.cue-line {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(to bottom, var(--color-gold), transparent);
+  animation: cue-pulse 2s infinite ease-in-out;
+}
+
+@keyframes cue-pulse {
+  0% { transform: scaleY(0.3); opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.3); opacity: 0.3; }
+}
+
+/* Grid de Estatísticas (Ato II) */
+.stat-grid {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.stat-box {
+  background: rgba(3, 7, 18, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  padding: 0.8rem 1.6rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-plasma);
+  text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+.stat-lbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--color-dust);
+}
+
+/* Card de Órbita (Ato IV) */
+.orbit-summary {
+  margin-top: 2.2rem;
+}
+
+.orbit-card {
+  background: rgba(3, 7, 18, 0.75);
+  border: 1px solid rgba(226, 185, 111, 0.3);
+  padding: 1.2rem 2.2rem;
+  border-radius: 12px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+.orbit-card-header {
+  font-size: 0.68rem;
+  letter-spacing: 0.35em;
+  color: var(--color-gold);
+  margin-bottom: 0.4rem;
+}
+
+.orbit-data {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-bone);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.orbit-sub {
+  font-size: 0.75rem;
+  color: var(--color-dust);
+  letter-spacing: 0.1em;
+}
+
+.scene-actions {
+  margin-top: 2rem;
+}
+
+.btn-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95));
+  border: 1px solid var(--color-gold);
+  color: var(--color-bone);
+  padding: 0.9rem 2rem;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px var(--color-gold-glow);
+}
+
+.btn-replay:hover {
+  transform: translateY(-2px);
+  background: var(--color-gold);
+  color: #030712;
+  box-shadow: 0 0 30px rgba(226, 185, 111, 0.7);
+}
+
+/* ==========================================================================
+   CANVAS DE EFEITOS GLSL / SHOCKWAVE / PARTÍCULAS
+   ========================================================================== */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --cinema-bar-height: 4vh;
+  }
+
+  .hud-acts {
+    display: none;
+  }
+
+  .hud-top {
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .stat-grid {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .portal-title {
+    font-size: 2.2rem;
+  }
+}
